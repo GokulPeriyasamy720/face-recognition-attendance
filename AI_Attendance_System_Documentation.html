@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>AI Face Recognition Attendance System - Documentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: white;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 0.5em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 3em;
+            font-size: 1.2em;
+        }
+        
+        h2 {
+            color: #34495e;
+            font-size: 1.8em;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+            margin-top: 2.5em;
+            margin-bottom: 1.2em;
+        }
+        
+        h3 {
+            color: #3498db;
+            font-size: 1.4em;
+            margin-top: 2em;
+            margin-bottom: 1em;
+        }
+        
+        h4 {
+            color: #2c3e50;
+            font-size: 1.2em;
+            margin-top: 1.5em;
+            margin-bottom: 0.8em;
+        }
+        
+        p {
+            margin-bottom: 1em;
+            text-align: justify;
+        }
+        
+        code {
+            background: #f8f9fa;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            border: 1px solid #e9ecef;
+            color: #e83e8c;
+        }
+        
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border-left: 4px solid #3498db;
+            margin: 1.5em 0;
+        }
+        
+        pre code {
+            background: none;
+            border: none;
+            color: inherit;
+            padding: 0;
+        }
+        
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 1.5em 0;
+            padding: 1em 1.5em;
+            background: #f8f9fa;
+            color: #7f8c8d;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5em 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        ul, ol {
+            padding-left: 2em;
+            margin-bottom: 1em;
+        }
+        
+        li {
+            margin-bottom: 0.5em;
+        }
+        
+        a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 2em 0;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: none;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            margin-bottom: 0.8em;
+        }
+        
+        .toc a {
+            color: #3498db;
+            font-weight: 500;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3em;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 3em;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+            padding-top: 20px;
+            font-size: 0.9em;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 1.5em 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 1.5em 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+            
+            .container {
+                padding: 20px 0;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+            
+            h3 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>AI Face Recognition Attendance System</h1>
+        <div class="subtitle">
+            <strong>Complete Technical Documentation</strong><br>
+            Generated on March 02, 2026<br>
+            Version 1.0.0
+        </div>
+    </div>
+    
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#overview">1. System Overview</a></li>
+            <li><a href="#architecture">2. System Architecture</a></li>
+            <li><a href="#installation">3. Installation Guide</a></li>
+            <li><a href="#user-guide">4. User Manual</a></li>
+            <li><a href="#technical">5. Technical Documentation</a></li>
+            <li><a href="#api">6. API Reference</a></li>
+            <li><a href="#troubleshooting">7. Troubleshooting</a></li>
+            <li><a href="#maintenance">8. Maintenance</a></li>
+        </ul>
+    </div>
+    
+    <div class="content">
+        <h1 id="overview">AI Face Recognition Attendance System - Complete Documentation</h1>
+<br>
+<h2 id="📋 Table of Contents">📋 Table of Contents</h2>
+<li><a href="#system-overview">System Overview</a></li>
+<p>2. <a href="#architecture">Architecture</a></p>
+<p>3. <a href="#installation-guide">Installation Guide</a></p>
+<p>4. <a href="#user-manual">User Manual</a></p>
+<p>5. <a href="#technical-documentation">Technical Documentation</a></p>
+<p>6. <a href="#api-reference">API Reference</a></p>
+<p>7. <a href="#troubleshooting">Troubleshooting</a></p>
+<p>8. <a href="#maintenance">Maintenance</a></p>
+<br>
+<p>---</p>
+<br>
+<h2 id="🎯 System Overview">🎯 System Overview</h2>
+<br>
+<h3 id="Purpose">Purpose</h3>
+<p>AI-powered attendance system using face recognition technology for employee check-in/check-out management.</p>
+<br>
+<h3 id="Key Features">Key Features</h3>
+<li><strong>Face Recognition</strong>: Real-time facial detection and recognition</li>
+<li><strong>Employee Management</strong>: Complete CRUD operations</li>
+<li><strong>Attendance Tracking</strong>: Automated time tracking</li>
+<li><strong>Reporting System</strong>: Date-wise attendance reports</li>
+<li><strong>Dashboard</strong>: Real-time statistics and analytics</li>
+<li><strong>Mobile Responsive</strong>: Works on all devices</li>
+<br>
+<h3 id="Technology Stack">Technology Stack</h3>
+<li><strong>Backend</strong>: Python 3.8+, Flask, SQLAlchemy</li>
+<li><strong>Frontend</strong>: HTML5, Bootstrap 5, JavaScript</li>
+<li><strong>AI/ML</strong>: OpenCV, face-recognition library</li>
+<li><strong>Database</strong>: SQLite</li>
+<li><strong>Deployment</strong>: Development server ready</li>
+<br>
+<p>---</p>
+<br>
+<h2 id="🏗 Architecture">🏗 Architecture</h2>
+<br>
+<h3 id="System Components">System Components</h3>
+<pre><code>
+<p>┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐</p>
+<p>│   Frontend      │    │   Backend       │    │   Database      │</p>
+<p>│                 │    │                 │    │                 │</p>
+<p>│ • HTML5/CSS3    │◄──►│ • Flask App     │◄──►│ • SQLite DB     │</p>
+<p>│ • Bootstrap 5   │    │ • REST APIs     │    │ • Employee Data │</p>
+<p>│ • JavaScript    │    │ • Face Recog    │    │ • Attendance    │</p>
+<p>│ • Camera API    │    │ • OpenCV        │    │ • Reports       │</p>
+<p>└─────────────────┘    └─────────────────┘    └─────────────────┘</p>
+<p></code></pre></p>
+<br>
+<h3 id="Database Schema">Database Schema</h3>
+<pre><code>sql
+<p>-- Employees Table</p>
+<p>CREATE TABLE employees (</p>
+<p>    employee_id VARCHAR(20) PRIMARY KEY,</p>
+<p>    name VARCHAR(100) NOT NULL,</p>
+<p>    department VARCHAR(50) NOT NULL,</p>
+<p>    email VARCHAR(100),</p>
+<p>    phone VARCHAR(20),</p>
+<p>    face_encoding TEXT,</p>
+<p>    is_active BOOLEAN DEFAULT TRUE,</p>
+<p>    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP</p>
+<p>);</p>
+<br>
+<p>-- Attendance Table</p>
+<p>CREATE TABLE attendance (</p>
+<p>    id INTEGER PRIMARY KEY AUTOINCREMENT,</p>
+<p>    employee_id VARCHAR(20),</p>
+<p>    date DATE NOT NULL,</p>
+<p>    check_in TIME,</p>
+<p>    check_out TIME,</p>
+<p>    hours_worked FLOAT,</p>
+<p>    status VARCHAR(20),</p>
+<p>    FOREIGN KEY (employee_id) REFERENCES employees(employee_id)</p>
+<p>);</p>
+<p></code></pre></p>
+<br>
+<p>---</p>
+<br>
+<h2 id="🚀 Installation Guide">🚀 Installation Guide</h2>
+<br>
+<h3 id="Prerequisites">Prerequisites</h3>
+<li>Python 3.8 or higher</li>
+<li>Modern web browser (Chrome, Firefox, Edge, Safari)</li>
+<li>Camera device (webcam)</li>
+<li>Git (optional)</li>
+<br>
+<h3 id="Step-by-Step Installation">Step-by-Step Installation</h3>
+<br>
+<h4 id="1. Clone/Download Project">1. Clone/Download Project</h4>
+<pre><code>bash
+<h1 id="overview">If using Git</h1>
+<p>git clone <repository-url></p>
+<p>cd windsurf-project-2</p>
+<br>
+<h1 id="overview">Or download and extract ZIP file</h1>
+<p></code></pre></p>
+<br>
+<h4 id="2. Install Python Dependencies">2. Install Python Dependencies</h4>
+<pre><code>bash
+<p>pip install -r requirements.txt</p>
+<p></code></pre></p>
+<br>
+<h4 id="3. Run the Application">3. Run the Application</h4>
+<pre><code>bash
+<p>python start.py</p>
+<p></code></pre></p>
+<br>
+<h4 id="4. Access the System">4. Access the System</h4>
+<p>Open browser and navigate to: <code>http://localhost:5000</code></p>
+<br>
+<h3 id="Dependencies List">Dependencies List</h3>
+<pre><code>
+<p>Flask==2.3.3</p>
+<p>Flask-SQLAlchemy==3.0.5</p>
+<p>Flask-CORS==4.0.0</p>
+<p>opencv-python==4.8.1.78</p>
+<p>numpy==1.24.3</p>
+<p>pillow==10.0.1</p>
+<p>face-recognition==1.3.0</p>
+<p>SQLAlchemy==2.0.21</p>
+<p>python-dotenv==1.0.0</p>
+<p>Werkzeug==2.3.7</p>
+<p>Jinja2==3.1.2</p>
+<p></code></pre></p>
+<br>
+<p>---</p>
+<br>
+<h2 id="📖 User Manual">📖 User Manual</h2>
+<br>
+<h3 id="Dashboard Overview">Dashboard Overview</h3>
+<p>The main dashboard provides:</p>
+<li><strong>Statistics</strong>: Total employees, present/absent counts</li>
+<li><strong>Quick Actions</strong>: Add employee, mark attendance</li>
+<li><strong>Recent Activity</strong>: Latest check-ins/outs</li>
+<li><strong>Navigation</strong>: Access all system modules</li>
+<br>
+<h3 id="Employee Management">Employee Management</h3>
+<br>
+<h4 id="Adding New Employee">Adding New Employee</h4>
+<li>Navigate to <strong>Employees</strong> → <strong>Add New Employee</strong></li>
+<p>2. Fill required fields:</p>
+<li> - Employee ID (unique identifier)</li>
+<li> - Full Name</li>
+<li> - Department</li>
+<li> - Email (optional)</li>
+<li> - Phone (optional)</li>
+<p>3. <strong>Capture Face</strong>:</p>
+<li> - Click "Capture Face" button</li>
+<li> - Allow camera permissions</li>
+<li> - Position face in camera frame</li>
+<li> - Click "Capture Face" → "Save Face"</li>
+<p>4. Click "Add Employee" to save</p>
+<br>
+<h4 id="Updating Employee Details">Updating Employee Details</h4>
+<li>Go to <strong>Employees</strong> list</li>
+<p>2. Click "Update" next to employee</p>
+<p>3. Modify details as needed</p>
+<p>4. Click "Update Employee"</p>
+<br>
+<h4 id="Deleting Employee">Deleting Employee</h4>
+<li>Go to <strong>Employees</strong> list</li>
+<p>2. Click "Delete" next to employee</p>
+<p>3. Confirm deletion (employee becomes inactive)</p>
+<br>
+<h3 id="Attendance System">Attendance System</h3>
+<br>
+<h4 id="Manual Check-in/Check-out">Manual Check-in/Check-out</h4>
+<li>Navigate to <strong>Attendance</strong> section</li>
+<p>2. Select employee from dropdown</p>
+<p>3. Click "Check In" or "Check Out"</p>
+<p>4. Time automatically recorded</p>
+<br>
+<h4 id="Face Recognition Attendance">Face Recognition Attendance</h4>
+<li>Navigate to <strong>Attendance</strong> section</li>
+<p>2. Click "Start Face Recognition"</p>
+<p>3. Allow camera permissions</p>
+<p>4. Position face in camera</p>
+<p>5. System automatically recognizes and marks attendance</p>
+<p>6. Confirmation message appears</p>
+<br>
+<h3 id="Reports Generation">Reports Generation</h3>
+<br>
+<h4 id="Viewing Reports">Viewing Reports</h4>
+<li>Navigate to <strong>Reports</strong> section</li>
+<p>2. Select date from date picker</p>
+<p>3. View attendance details:</p>
+<li> - Employee ID</li>
+<li> - Name</li>
+<li> - Department</li>
+<li> - Check-in time</li>
+<li> - Check-out time</li>
+<li> - Hours worked</li>
+<li> - Status</li>
+<br>
+<h4 id="Export Options">Export Options</h4>
+<li><strong>CSV Export</strong>: Download data as CSV file</li>
+<li><strong>Print</strong>: Print formatted report</li>
+<li><strong>Date Range</strong>: Filter by specific dates</li>
+<br>
+<p>---</p>
+<br>
+<h2 id="🔧 Technical Documentation">🔧 Technical Documentation</h2>
+<br>
+<h3 id="File Structure">File Structure</h3>
+<pre><code>
+<p>windsurf-project-2/</p>
+<p>├── app.py                 # Main Flask application</p>
+<p>├── start.py              # Application starter</p>
+<p>├── requirements.txt      # Python dependencies</p>
+<p>├── templates/            # HTML templates</p>
+<p>│   ├── base.html        # Base template</p>
+<p>│   ├── dashboard.html   # Dashboard view</p>
+<p>│   ├── employees.html   # Employee management</p>
+<p>│   ├── add_employee.html# Add employee form</p>
+<p>│   ├── update_employee.html# Update form</p>
+<p>│   ├── attendance.html  # Attendance interface</p>
+<p>│   ├── employee_directory.html# Employee list</p>
+<p>│   ├── reports.html     # Reports view</p>
+<p>│   ├── camera_test.html # Camera testing tool</p>
+<p>│   └── index.html       # Landing page</p>
+<p>├── static/              # Static assets</p>
+<p>│   ├── css/</p>
+<p>│   │   └── style.css    # Custom styles</p>
+<p>│   └── js/</p>
+<p>│       └── script.js    # JavaScript utilities</p>
+<p>└── attendance.db        # SQLite database</p>
+<p></code></pre></p>
+<br>
+<h3 id="Core Components">Core Components</h3>
+<br>
+<h4 id="Face Recognition System">Face Recognition System</h4>
+<pre><code>python
+<p>class FaceRecognitionSystem:</p>
+<p>    def __init__(self):</p>
+<p>        self.known_face_encodings = []</p>
+<p>        self.known_face_ids = []</p>
+<p>        self.load_known_faces()</p>
+<br>
+<p>    def recognize_face(self, frame):</p>
+<p>        # Detect faces in frame</p>
+<p>        # Compare with known faces</p>
+<p>        # Return employee ID and confidence</p>
+<p>        pass</p>
+<p></code></pre></p>
+<br>
+<h4 id="Database Models">Database Models</h4>
+<pre><code>python
+<p>class Employee(db.Model):</p>
+<p>    employee_id = db.Column(db.String(20), primary_key=True)</p>
+<p>    name = db.Column(db.String(100), nullable=False)</p>
+<p>    department = db.Column(db.String(50), nullable=False)</p>
+<p>    email = db.Column(db.String(100))</p>
+<p>    phone = db.Column(db.String(20))</p>
+<p>    face_encoding = db.Column(db.Text)</p>
+<p>    is_active = db.Column(db.Boolean, default=True)</p>
+<br>
+<p>class Attendance(db.Model):</p>
+<p>    id = db.Column(db.Integer, primary_key=True)</p>
+<p>    employee_id = db.Column(db.String(20), db.ForeignKey('employees.employee_id'))</p>
+<p>    date = db.Column(db.Date, nullable=False)</p>
+<p>    check_in = db.Column(db.Time)</p>
+<p>    check_out = db.Column(db.Time)</p>
+<p>    hours_worked = db.Column(db.Float)</p>
+<p>    status = db.Column(db.String(20))</p>
+<p></code></pre></p>
+<br>
+<h3 id="API Endpoints">API Endpoints</h3>
+<br>
+<h4 id="System Statistics">System Statistics</h4>
+<pre><code>
+<p>GET /api/system_stats</p>
+<p>Returns: {total_employees: int, present_today: int}</p>
+<p></code></pre></p>
+<br>
+<h4 id="Today's Attendance">Today's Attendance</h4>
+<pre><code>
+<p>GET /api/today_attendance</p>
+<p>Returns: Array of attendance records with employee details</p>
+<p></code></pre></p>
+<br>
+<h4 id="Recent Activity">Recent Activity</h4>
+<pre><code>
+<p>GET /api/recent_activity</p>
+<p>Returns: Array of recent check-ins/outs</p>
+<p></code></pre></p>
+<br>
+<h4 id="Face Recognition">Face Recognition</h4>
+<pre><code>
+<p>POST /api/recognize_face</p>
+<p>Body: {image_data: base64_string}</p>
+<p>Returns: {success: bool, employee_id: str, confidence: float}</p>
+<p></code></pre></p>
+<br>
+<h4 id="Face Registration">Face Registration</h4>
+<pre><code>
+<p>POST /api/register_face/{employee_id}</p>
+<p>Body: {image_data: base64_string}</p>
+<p>Returns: {success: bool, message: str}</p>
+<p></code></pre></p>
+<br>
+<p>---</p>
+<br>
+<h2 id="🔍 Troubleshooting">🔍 Troubleshooting</h2>
+<br>
+<h3 id="Common Issues">Common Issues</h3>
+<br>
+<h4 id="Camera Not Working">Camera Not Working</h4>
+<p><strong>Problem</strong>: Camera permission denied or not detected</p>
+<p><strong>Solution</strong>:</p>
+<li>Check browser camera permissions</li>
+<p>2. Ensure camera is connected and not used by other apps</p>
+<p>3. Try different browser</p>
+<p>4. Use camera test tool: <code>/camera_test</code></p>
+<br>
+<h4 id="Face Recognition Not Working">Face Recognition Not Working</h4>
+<p><strong>Problem</strong>: Face not recognized during check-in</p>
+<p><strong>Solution</strong>:</p>
+<li>Ensure proper lighting</li>
+<p>2. Position face clearly in camera frame</p>
+<p>3. Re-register face if needed</p>
+<p>4. Check if face encoding exists in database</p>
+<br>
+<h4 id="Database Issues">Database Issues</h4>
+<p><strong>Problem</strong>: Database connection errors</p>
+<p><strong>Solution</strong>:</p>
+<li>Delete <code>attendance.db</code> file</li>
+<p>2. Restart application</p>
+<p>3. Check file permissions</p>
+<br>
+<h4 id="Performance Issues">Performance Issues</h4>
+<p><strong>Problem</strong>: Slow face recognition</p>
+<p><strong>Solution</strong>:</p>
+<li>Reduce image resolution</li>
+<p>2. Optimize face encoding database</p>
+<p>3. Use GPU acceleration if available</p>
+<br>
+<h3 id="Error Messages Reference">Error Messages Reference</h3>
+<br>
+<tr><td>Error</td></tr> Cause <tr><td>Solution</td></tr>
+<p>-------</p>
+<tr><td>"Camera permission denied"</td></tr> Browser blocked camera <tr><td>Allow camera in browser settings</td></tr>
+<tr><td>"No face detected"</td></tr> Face not visible in frame <tr><td>Adjust position/lighting</td></tr>
+<tr><td>"Employee ID already exists"</td></tr> Duplicate ID <tr><td>Use unique employee ID</td></tr>
+<tr><td>"Face encoding failed"</td></tr> Poor image quality <tr><td>Retake photo with better lighting</td></tr>
+<br>
+<p>---</p>
+<br>
+<h2 id="🛠 Maintenance">🛠 Maintenance</h2>
+<br>
+<h3 id="Regular Tasks">Regular Tasks</h3>
+<br>
+<h4 id="Database Maintenance">Database Maintenance</h4>
+<li><strong>Backup database</strong>: Copy <code>attendance.db</code> regularly</li>
+<li><strong>Clean old records</strong>: Archive old attendance data</li>
+<li><strong>Optimize performance</strong>: Vacuum SQLite database monthly</li>
+<br>
+<h4 id="System Updates">System Updates</h4>
+<li><strong>Update dependencies</strong>: <code>pip install -r requirements.txt --upgrade</code></li>
+<li><strong>Security patches</strong>: Keep Flask and libraries updated</li>
+<li><strong>Face recognition models</strong>: Update with new algorithms</li>
+<br>
+<h4 id="Monitoring">Monitoring</h4>
+<li><strong>Check logs</strong>: Monitor application logs for errors</li>
+<li><strong>Performance metrics</strong>: Track face recognition accuracy</li>
+<li><strong>User feedback</strong>: Collect and address user issues</li>
+<br>
+<h3 id="Backup Procedures">Backup Procedures</h3>
+<br>
+<h4 id="Database Backup">Database Backup</h4>
+<pre><code>bash
+<h1 id="overview">Manual backup</h1>
+<p>cp attendance.db backup/attendance_$(date +%Y%m%d).db</p>
+<br>
+<h1 id="overview">Automated backup script</h1>
+<p>#!/bin/bash</p>
+<p>BACKUP_DIR="backups"</p>
+<p>DATE=$(date +%Y%m%d_%H%M%S)</p>
+<p>cp attendance.db "$BACKUP_DIR/attendance_$DATE.db"</p>
+<p></code></pre></p>
+<br>
+<h4 id="Full System Backup">Full System Backup</h4>
+<pre><code>bash
+<h1 id="overview">Create system backup</h1>
+<p>tar -czf attendance_system_backup_$(date +%Y%m%d).tar.gz \</p>
+<p>    app.py start.py requirements.txt templates/ static/ attendance.db</p>
+<p></code></pre></p>
+<br>
+<h3 id="Security Considerations">Security Considerations</h3>
+<br>
+<h4 id="Data Protection">Data Protection</h4>
+<li><strong>Face data encryption</strong>: Encrypt face encodings in database</li>
+<li><strong>Access control</strong>: Implement user authentication</li>
+<li><strong>HTTPS</strong>: Use SSL in production</li>
+<li><strong>Data retention</strong>: Define data retention policies</li>
+<br>
+<h4 id="Privacy Compliance">Privacy Compliance</h4>
+<li><strong>GDPR compliance</strong>: Ensure data processing regulations</li>
+<li><strong>Consent management</strong>: Obtain consent for face data collection</li>
+<li><strong>Data deletion</strong>: Provide option to delete face data</li>
+<li><strong>Audit logs</strong>: Track data access and modifications</li>
+<br>
+<p>---</p>
+<br>
+<h2 id="📞 Support">📞 Support</h2>
+<br>
+<h3 id="Getting Help">Getting Help</h3>
+<li><strong>Documentation</strong>: Refer to this guide</li>
+<li><strong>Camera Test</strong>: Use <code>/camera_test</code> for troubleshooting</li>
+<li><strong>Logs</strong>: Check browser console and server logs</li>
+<li><strong>Community</strong>: GitHub issues for bug reports</li>
+<br>
+<h3 id="Contact Information">Contact Information</h3>
+<li><strong>Technical Support</strong>: [support@example.com]</li>
+<li><strong>Documentation Updates</strong>: [docs@example.com]</li>
+<li><strong>Bug Reports</strong>: [GitHub Issues]</li>
+<br>
+<p>---</p>
+<br>
+<h2 id="📄 License">📄 License</h2>
+<br>
+<p>This project is licensed under the MIT License. See LICENSE file for details.</p>
+<br>
+<p>---</p>
+<br>
+<h2 id="🔄 Version History">🔄 Version History</h2>
+<br>
+<h3 id="Version 1.0.0 (Current)">Version 1.0.0 (Current)</h3>
+<li>Initial release</li>
+<li>Face recognition attendance system</li>
+<li>Employee management</li>
+<li>Reporting system</li>
+<li>Camera integration</li>
+<br>
+<h3 id="Planned Features">Planned Features</h3>
+<li>Multi-location support</li>
+<li>Mobile app</li>
+<li>Advanced analytics</li>
+<li>Integration with HR systems</li>
+<li>Biometric alternatives</li>
+<br>
+<p>---</p>
+<br>
+<p><em>Last Updated: March 2026</em></p>
+<p><em>Document Version: 1.0.0</em></p>
+<br>
+    </div>
+    
+    <div class="footer">
+        <p><strong>AI Attendance System Documentation</strong></p>
+        <p>Copyright 2026 AI Attendance System. All rights reserved.</p>
+        <p>For technical support, please contact the development team.</p>
+    </div>
+</body>
+</html>
+    

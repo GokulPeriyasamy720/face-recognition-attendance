@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}Home - AI Attendance System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary mb-3">
+                <i class="fas fa-user-check me-3"></i>AI Attendance System
+            </h1>
+            <p class="lead text-muted">
+                Advanced face recognition technology for accurate and efficient employee attendance tracking
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="fas fa-brain fa-3x text-primary"></i>
+                </div>
+                <h5 class="card-title">AI-Powered Recognition</h5>
+                <p class="card-text">
+                    State-of-the-art face recognition technology using deep learning algorithms for accurate employee identification.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="fas fa-clock fa-3x text-success"></i>
+                </div>
+                <h5 class="card-title">Real-time Tracking</h5>
+                <p class="card-text">
+                    Instant check-in and check-out with automatic time calculation and attendance status determination.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="fas fa-chart-line fa-3x text-info"></i>
+                </div>
+                <h5 class="card-title">Comprehensive Reports</h5>
+                <p class="card-text">
+                    Detailed attendance analytics with customizable reports and export capabilities for management decisions.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card bg-gradient-primary text-white">
+            <div class="card-body text-center">
+                <h3 class="mb-3">Get Started</h3>
+                <p class="mb-4">Choose an option below to begin managing attendance efficiently</p>
+                <div class="row justify-content-center">
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg w-100">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('employees') }}" class="btn btn-light btn-lg w-100">
+                            <i class="fas fa-users me-2"></i>Employees
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('attendance') }}" class="btn btn-light btn-lg w-100">
+                            <i class="fas fa-clock me-2"></i>Attendance
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('reports') }}" class="btn btn-light btn-lg w-100">
+                            <i class="fas fa-chart-bar me-2"></i>Reports
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('add_employee') }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Add New Employee</h6>
+                                <small class="text-muted">Register a new employee in the system</small>
+                            </div>
+                            <i class="fas fa-user-plus text-primary"></i>
+                        </div>
+                    </a>
+                    <a href="{{ url_for('attendance') }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Mark Attendance</h6>
+                                <small class="text-muted">Check-in or check-out employees</small>
+                            </div>
+                            <i class="fas fa-clock text-success"></i>
+                        </div>
+                    </a>
+                    <a href="{{ url_for('employee_directory') }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">View Directory</h6>
+                                <small class="text-muted">Browse all registered employees</small>
+                            </div>
+                            <i class="fas fa-address-book text-info"></i>
+                        </div>
+                    </a>
+                    <a href="{{ url_for('reports') }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Generate Reports</h6>
+                                <small class="text-muted">View attendance analytics</small>
+                            </div>
+                            <i class="fas fa-chart-bar text-warning"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>System Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="text-center mb-3">
+                            <h4 class="text-primary" id="totalEmployeesCount">-</h4>
+                            <small class="text-muted">Total Employees</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center mb-3">
+                            <h4 class="text-success" id="presentTodayCount">-</h4>
+                            <small class="text-muted">Present Today</small>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="mb-3">
+                    <h6>System Features</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Face Recognition Attendance
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Real-time Tracking
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Automated Reports
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Employee Management
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Data Export Options
+                        </li>
+                    </ul>
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-outline-primary btn-sm" onclick="location.reload()">
+                        <i class="fas fa-sync-alt me-1"></i>Refresh Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function() {
+    loadSystemStats();
+    
+    // Refresh stats every 30 seconds
+    setInterval(loadSystemStats, 30000);
+});
+
+async function loadSystemStats() {
+    try {
+        const response = await fetch('/api/system_stats');
+        const stats = await response.json();
+        
+        $('#totalEmployeesCount').text(stats.total_employees || 0);
+        $('#presentTodayCount').text(stats.present_today || 0);
+    } catch (error) {
+        console.error('Error loading system stats:', error);
+        $('#totalEmployeesCount').text('0');
+        $('#presentTodayCount').text('0');
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Attendance System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+        </h2>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title">Total Employees</h5>
+                        <h2 class="mb-0">{{ total_employees }}</h2>
+                    </div>
+                    <div class="fs-1 opacity-50">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title">Present Today</h5>
+                        <h2 class="mb-0">{{ present_today }}</h2>
+                    </div>
+                    <div class="fs-1 opacity-50">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title">Absent Today</h5>
+                        <h2 class="mb-0">{{ absent_today }}</h2>
+                    </div>
+                    <div class="fs-1 opacity-50">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('add_employee') }}" class="btn btn-primary w-100">
+                            <i class="fas fa-user-plus me-2"></i>Add Employee
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('attendance') }}" class="btn btn-success w-100">
+                            <i class="fas fa-clock me-2"></i>Mark Attendance
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('reports') }}" class="btn btn-info w-100">
+                            <i class="fas fa-chart-bar me-2"></i>View Reports
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('employee_directory') }}" class="btn btn-warning w-100">
+                            <i class="fas fa-address-book me-2"></i>Employee Directory
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-history me-2"></i>Today's Activity
+                </h5>
+            </div>
+            <div class="card-body">
+                <div id="recent-activity" class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Loading recent activity...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Load recent activity
+$(document).ready(function() {
+    loadRecentActivity();
+    
+    // Refresh every 30 seconds
+    setInterval(loadRecentActivity, 30000);
+});
+
+function loadRecentActivity() {
+    $.ajax({
+        url: '/api/recent_activity',
+        method: 'GET',
+        success: function(data) {
+            let html = '';
+            if (data.length === 0) {
+                html = '<p class="text-muted">No activity recorded today.</p>';
+            } else {
+                html = '<div class="list-group">';
+                data.forEach(function(activity) {
+                    const icon = activity.type === 'check_in' ? 'fa-sign-in-alt text-success' : 'fa-sign-out-alt text-danger';
+                    const time = new Date(activity.time).toLocaleTimeString();
+                    html += `
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas ${icon} me-2"></i>
+                                    <strong>${activity.name}</strong> (${activity.employee_id})
+                                </div>
+                                <small class="text-muted">${time}</small>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+            $('#recent-activity').html(html);
+        },
+        error: function() {
+            $('#recent-activity').html('<p class="text-danger">Error loading activity data.</p>');
+        }
+    });
+}
+</script>
+{% endblock %}

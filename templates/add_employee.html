@@ -1,0 +1,621 @@
+{% extends "base.html" %}
+
+{% block title %}Add Employee - AI Attendance System{% endblock %}
+
+{% block head %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="fas fa-user-plus me-2"></i>Add New Employee
+            </h2>
+            <a href="{{ url_for('employees') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-1"></i>Back to Employees
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Employee Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="employee_id" class="form-label">Employee ID *</label>
+                            <input type="text" class="form-control" id="employee_id" name="employee_id" required>
+                            <div class="form-text">Unique identifier for the employee</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="department" class="form-label">Department *</label>
+                            <select class="form-select" id="department" name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="HR">Human Resources</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Operations">Operations</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="Admin">Administration</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Face Registration</label>
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-outline-primary" onclick="startFaceCapture()">
+                                    <i class="fas fa-camera me-1"></i>Capture Face
+                                </button>
+                                <button type="button" class="btn btn-outline-info btn-sm" onclick="window.open('/camera_test', '_blank')">
+                                    <i class="fas fa-tools me-1"></i>Test Camera
+                                </button>
+                                <div id="faceStatus" class="text-center p-2 rounded" style="background-color: #f8f9fa;">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>No face captured
+                                    </small>
+                                </div>
+                                <input type="hidden" id="faceData" name="face_data">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Face Capture Modal -->
+                    <div class="modal fade" id="faceCaptureModal" tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Capture Employee Face</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <h6>Camera Feed</h6>
+                                            <video id="captureVideo" width="100%" height="400" autoplay class="border rounded"></video>
+                                            <div class="mt-3">
+                                                <button id="startCameraBtn" class="btn btn-primary">
+                                                    <i class="fas fa-video me-1"></i>Start Camera
+                                                </button>
+                                                <button id="captureFaceBtn" class="btn btn-success ms-2" disabled>
+                                                    <i class="fas fa-camera me-1"></i>Capture Face
+                                                </button>
+                                                <button id="retakeBtn" class="btn btn-warning ms-2" disabled>
+                                                    <i class="fas fa-redo me-1"></i>Retake
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6>Captured Image</h6>
+                                            <canvas id="captureCanvas" width="300" height="400" class="border rounded w-100"></canvas>
+                                            <div class="mt-2">
+                                                <div id="captureStatus" class="text-center">
+                                                    <small class="text-muted">Camera not started</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" id="saveFaceBtn" class="btn btn-success" disabled>
+                                        <i class="fas fa-check me-1"></i>Save Face
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('employees') }}" class="btn btn-secondary">
+                            <i class="fas fa-times me-1"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Add Employee
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let videoStream = null;
+let faceModal;
+
+$(document).ready(function() {
+    faceModal = new bootstrap.Modal(document.getElementById('faceCaptureModal'));
+    
+    // Auto-format employee ID to uppercase
+    document.getElementById('employee_id').addEventListener('input', function() {
+        this.value = this.value.toUpperCase();
+    });
+    
+    // Face capture buttons
+    document.getElementById('startCameraBtn').addEventListener('click', startCamera);
+    document.getElementById('captureFaceBtn').addEventListener('click', captureFace);
+    document.getElementById('retakeBtn').addEventListener('click', retakePhoto);
+    document.getElementById('saveFaceBtn').addEventListener('click', saveFace);
+    
+    // Form validation
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const employeeId = document.getElementById('employee_id').value.trim();
+        const name = document.getElementById('name').value.trim();
+        const department = document.getElementById('department').value;
+        
+        if (!employeeId || !name || !department) {
+            e.preventDefault();
+            alert('Please fill in all required fields.');
+            return false;
+        }
+        
+        // Validate employee ID format (alphanumeric)
+        if (!/^[A-Z0-9]+$/.test(employeeId)) {
+            e.preventDefault();
+            alert('Employee ID should contain only uppercase letters and numbers.');
+            return false;
+        }
+    });
+});
+
+function startFaceCapture() {
+    console.log('Starting face capture process...');
+    
+    // Check camera permissions first
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        // Check if camera is available with same constraints as test page
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                // Stop the test stream
+                stream.getTracks().forEach(track => track.stop());
+                console.log('Camera permission check passed - showing modal');
+                
+                // Show the modal
+                faceModal.show();
+                
+                // Auto-start camera after modal is shown (with delay)
+                setTimeout(() => {
+                    console.log('Auto-starting camera in modal...');
+                    startCamera();
+                }, 500);
+                
+            })
+            .catch(error => {
+                console.error('Camera permission check failed:', error);
+                showCameraPermissionError(error);
+            });
+    } else {
+        showBrowserCompatibilityError();
+    }
+}
+
+function showCameraPermissionError(error) {
+    let message = 'Camera access is required for face registration.';
+    let solutions = '';
+    
+    if (error.name === 'NotAllowedError') {
+        message = 'Camera permission was denied.';
+        solutions = `
+            <div class="alert alert-warning mt-3">
+                <h6><i class="fas fa-exclamation-triangle me-2"></i>How to fix:</h6>
+                <ol class="mb-0">
+                    <li>Click the camera icon 📷 in your browser's address bar</li>
+                    <li>Select "Allow" for camera access</li>
+                    <li>Refresh this page and try again</li>
+                </ol>
+            </div>
+        `;
+    } else if (error.name === 'NotFoundError') {
+        message = 'No camera detected.';
+        solutions = `
+            <div class="alert alert-warning mt-3">
+                <h6><i class="fas fa-exclamation-triangle me-2"></i>Solutions:</h6>
+                <ol class="mb-0">
+                    <li>Connect a webcam to your computer</li>
+                    <li>Ensure the camera is not being used by another app</li>
+                    <li>Restart your browser and try again</li>
+                </ol>
+            </div>
+        `;
+    }
+    
+    // Show error modal
+    const errorModal = `
+        <div class="modal fade" id="cameraErrorModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title"><i class="fas fa-camera-slash me-2"></i>Camera Access Error</h5>
+                        <button type="button" class="btn-close btn-close-white" onclick="closeCameraError()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-video-slash fa-3x text-danger"></i>
+                        </div>
+                        <h5 class="text-center">${message}</h5>
+                        ${solutions}
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-primary" onclick="retryCamera()">
+                                <i class="fas fa-redo me-1"></i>Try Again
+                            </button>
+                            <button type="button" class="btn btn-secondary ms-2" onclick="closeCameraError()">
+                                <i class="fas fa-times me-1"></i>Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Remove existing error modal if any
+    const existingModal = document.getElementById('cameraErrorModal');
+    if (existingModal) {
+        existingModal.remove();
+    }
+    
+    document.body.insertAdjacentHTML('beforeend', errorModal);
+    
+    // Use vanilla JavaScript to show modal
+    const modal = document.getElementById('cameraErrorModal');
+    if (modal) {
+        modal.style.display = 'block';
+        modal.classList.add('show');
+        document.body.classList.add('modal-open');
+    }
+}
+
+function showBrowserCompatibilityError() {
+    const errorModal = `
+        <div class="modal fade" id="browserErrorModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-warning text-dark">
+                        <h5 class="modal-title"><i class="fas fa-exclamation-triangle me-2"></i>Browser Compatibility</h5>
+                        <button type="button" class="btn-close" onclick="closeBrowserError()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-browser fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="text-center">Browser Not Supported</h5>
+                        <p>Your browser doesn't support camera access. Please use:</p>
+                        <ul class="list-unstyled text-center">
+                            <li><i class="fab fa-chrome me-2"></i>Chrome 60+</li>
+                            <li><i class="fab fa-firefox me-2"></i>Firefox 55+</li>
+                            <li><i class="fab fa-edge me-2"></i>Edge 79+</li>
+                            <li><i class="fab fa-safari me-2"></i>Safari 11+</li>
+                        </ul>
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-secondary" onclick="closeBrowserError()">
+                                <i class="fas fa-times me-1"></i>Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Remove existing error modal if any
+    const existingModal = document.getElementById('browserErrorModal');
+    if (existingModal) {
+        existingModal.remove();
+    }
+    
+    document.body.insertAdjacentHTML('beforeend', errorModal);
+    
+    // Use vanilla JavaScript to show modal
+    const modal = document.getElementById('browserErrorModal');
+    if (modal) {
+        modal.style.display = 'block';
+        modal.classList.add('show');
+        document.body.classList.add('modal-open');
+    }
+}
+
+function retryCamera() {
+    closeCameraError();
+    startFaceCapture();
+}
+
+function closeCameraError() {
+    const modal = document.getElementById('cameraErrorModal');
+    if (modal) {
+        modal.style.display = 'none';
+        modal.classList.remove('show');
+        document.body.classList.remove('modal-open');
+    }
+}
+
+function closeBrowserError() {
+    const modal = document.getElementById('browserErrorModal');
+    if (modal) {
+        modal.style.display = 'none';
+        modal.classList.remove('show');
+        document.body.classList.remove('modal-open');
+    }
+}
+
+async function startCamera() {
+    try {
+        console.log('Starting camera in modal...');
+
+        // Check if browser supports getUserMedia
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error('Browser does not support camera access');
+        }
+
+        // Request camera permissions with exact same constraints as test page
+        const constraints = {
+            video: {
+                width: { ideal: 640, max: 1280 },
+                height: { ideal: 480, max: 720 },
+                facingMode: 'user'
+            },
+            audio: false
+        };
+
+        console.log('Requesting camera with constraints:', constraints);
+
+        // Check if we already have a stream and stop it
+        if (videoStream) {
+            videoStream.getTracks().forEach(track => track.stop());
+            videoStream = null;
+        }
+
+        videoStream = await navigator.mediaDevices.getUserMedia(constraints);
+        console.log('Camera access granted in modal');
+
+        const video = document.getElementById('captureVideo');
+        video.srcObject = videoStream;
+
+        // Wait for video to be ready
+        video.onloadedmetadata = () => {
+            console.log('Video metadata loaded in modal, dimensions:', video.videoWidth, 'x', video.videoHeight);
+            video.play();
+
+            // Update UI
+            document.getElementById('startCameraBtn').disabled = true;
+            document.getElementById('captureFaceBtn').disabled = false;
+            document.getElementById('captureStatus').innerHTML = '<small class="text-success"><i class="fas fa-video me-1"></i>Camera started - Position face in frame</small>';
+        };
+
+        // Handle video errors
+        video.onerror = (error) => {
+            console.error('Video error:', error);
+            document.getElementById('captureStatus').innerHTML = '<small class="text-danger"><i class="fas fa-exclamation-triangle me-1"></i>Video error - Please try again</small>';
+        };
+
+    } catch (error) {
+        console.error('Camera error in modal:', error);
+        let errorMessage = error.message;
+
+        // Provide more helpful error messages
+        if (error.name === 'NotAllowedError') {
+            errorMessage = 'Camera permission denied. Please allow camera access in your browser settings.';
+        } else if (error.name === 'NotFoundError') {
+            errorMessage = 'No camera found. Please connect a camera and try again.';
+        } else if (error.name === 'NotReadableError') {
+            errorMessage = 'Camera is already in use by another application.';
+        } else if (error.name === 'OverconstrainedError') {
+            errorMessage = 'Camera does not support the required constraints.';
+        }
+
+        document.getElementById('captureStatus').innerHTML(`
+            <small class="text-danger">
+                <i class="fas fa-exclamation-triangle me-1"></i>
+                ${errorMessage}
+            </small>
+        `);
+
+        // Show troubleshooting tips
+        document.getElementById('captureStatus').innerHTML += `
+            <div class="mt-2 p-2 bg-light rounded">
+                <strong>Troubleshooting:</strong><br>
+                1. Refresh the page and try again<br>
+                2. Check browser camera permissions<br>
+                3. Close other apps using camera<br>
+                4. Try a different browser
+            </div>
+        `;
+    }
+}
+
+function captureFace() {
+    console.log('Starting face capture...');
+
+    const video = document.getElementById('captureVideo');
+    const canvas = document.getElementById('captureCanvas');
+    const context = canvas.getContext('2d');
+    
+    // Check if video is ready and has valid dimensions
+    if (!video || video.videoWidth === 0 || video.videoHeight === 0) {
+        console.error('Video not ready or invalid dimensions');
+        document.getElementById('captureStatus').innerHTML = '<small class="text-danger"><i class="fas fa-exclamation-triangle me-1"></i>Video not ready - Please wait for camera to fully load</small>';
+        return;
+    }
+    
+    console.log('Video dimensions:', video.videoWidth, 'x', video.videoHeight);
+    console.log('Video ready state:', video.readyState);
+    
+    try {
+        // Set canvas dimensions to match video
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        
+        console.log('Canvas dimensions set:', canvas.width, 'x', canvas.height);
+        
+        // Clear canvas before drawing
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw video frame to canvas
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        console.log('Video frame drawn to canvas');
+        
+        // Verify canvas has content
+        const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+        const hasContent = imageData.data.some(channel => channel !== 0);
+        
+        if (!hasContent) {
+            console.error('Canvas is empty - no image data captured');
+            document.getElementById('captureStatus').innerHTML = '<small class="text-danger"><i class="fas fa-exclamation-triangle me-1"></i>Failed to capture image - Canvas is empty</small>';
+            return;
+        }
+        
+        console.log('Canvas content verified - image captured successfully');
+        
+        // Update UI
+        document.getElementById('captureFaceBtn').disabled = true;
+        document.getElementById('retakeBtn').disabled = false;
+        document.getElementById('saveFaceBtn').disabled = false;
+        document.getElementById('captureStatus').innerHTML = '<small class="text-info"><i class="fas fa-check-circle me-1"></i>Face captured - Review and save</small>';
+        
+        // Test if we can get data URL
+        const testDataUrl = canvas.toDataURL('image/jpeg');
+        if (!testDataUrl || testDataUrl === 'data:,') {
+            console.error('Failed to generate data URL from canvas');
+            document.getElementById('captureStatus').innerHTML = '<small class="text-danger"><i class="fas fa-exclamation-triangle me-1"></i>Failed to process captured image</small>';
+            return;
+        }
+        
+        console.log('Data URL generated successfully, length:', testDataUrl.length);
+        
+    } catch (error) {
+        console.error('Error during face capture:', error);
+        document.getElementById('captureStatus').innerHTML = '<small class="text-danger"><i class="fas fa-exclamation-triangle me-1"></i>Error capturing face: ' + error.message + '</small>';
+    }
+}
+
+function retakePhoto() {
+    const canvas = document.getElementById('captureCanvas');
+    const context = canvas.getContext('2d');
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    
+    document.getElementById('captureFaceBtn').disabled = false;
+    document.getElementById('retakeBtn').disabled = true;
+    document.getElementById('saveFaceBtn').disabled = true;
+    document.getElementById('captureStatus').innerHTML = '<small class="text-muted">Ready to capture</small>';
+}
+
+function saveFace() {
+    console.log('Saving face...');
+    
+    const canvasElement = document.getElementById('captureCanvas');
+    
+    // Check if canvas has content
+    const context = canvasElement.getContext('2d');
+    const imageData = context.getImageData(0, 0, canvasElement.width, canvasElement.height);
+    const hasContent = imageData.data.some(channel => channel !== 0);
+    
+    if (!hasContent) {
+        console.error('Cannot save - canvas is empty');
+        $('#captureStatus').html('<small class="text-danger"><i class="fas fa-exclamation-triangle me-1"></i>No image to save - Please capture face first</small>');
+        return;
+    }
+    
+    try {
+        const imageData = canvasElement.toDataURL('image/jpeg', 0.9); // Use quality 0.9
+        console.log('Generated data URL, length:', imageData.length);
+        
+        if (!imageData || imageData === 'data:,') {
+            console.error('Failed to generate valid data URL');
+            document.getElementById('captureStatus').innerHTML = '<small class="text-danger"><i class="fas fa-exclamation-triangle me-1"></i>Failed to process captured image</small>';
+            return;
+        }
+        
+        const faceData = imageData.split(',')[1]; // Remove data URL prefix
+        console.log('Extracted face data, length:', faceData.length);
+        
+        if (!faceData || faceData.length === 0) {
+            console.error('Face data is empty after extraction');
+            document.getElementById('captureStatus').innerHTML = '<small class="text-danger"><i class="fas fa-exclamation-triangle me-1"></i>Image data is empty</small>';
+            return;
+        }
+        
+        // Store face data in hidden input
+        document.getElementById('faceData').value = faceData;
+        console.log('Face data stored in hidden input');
+        
+        // Update status on main form
+        document.getElementById('faceStatus').innerHTML = '<small class="text-success"><i class="fas fa-check-circle me-1"></i> Face captured and ready</small>';
+        document.getElementById('faceStatus').classList.remove('bg-light');
+        document.getElementById('faceStatus').classList.add('bg-success', 'text-white');
+        
+        // Close modal
+        faceModal.hide();
+        
+        // Clean up camera
+        if (videoStream) {
+            videoStream.getTracks().forEach(track => track.stop());
+            videoStream = null;
+        }
+        
+        // Reset modal state
+        const canvasReset = document.getElementById('captureCanvas');
+        const contextReset = canvasReset.getContext('2d');
+        contextReset.clearRect(0, 0, canvasReset.width, canvasReset.height);
+        
+        $('#startCameraBtn').prop('disabled', false);
+        $('#captureFaceBtn').prop('disabled', true);
+        $('#retakeBtn').prop('disabled', true);
+        $('#saveFaceBtn').prop('disabled', true);
+        $('#captureStatus').html('<small class="text-muted">Camera not started</small>');
+        
+        console.log('Face saved successfully');
+        
+    } catch (error) {
+        console.error('Error saving face:', error);
+        $('#captureStatus').html('<small class="text-danger"><i class="fas fa-exclamation-triangle me-1"></i>Error saving face: ' + error.message + '</small>');
+    }
+}
+
+// Clean up camera when modal is closed
+$('#faceCaptureModal').on('hidden.bs.modal', function () {
+    if (videoStream) {
+        videoStream.getTracks().forEach(track => track.stop());
+        videoStream = null;
+    }
+    
+    // Reset modal state
+    const canvasReset = document.getElementById('captureCanvas');
+    const contextReset = canvasReset.getContext('2d');
+    contextReset.clearRect(0, 0, canvasReset.width, canvasReset.height);
+    
+    $('#startCameraBtn').prop('disabled', false);
+    $('#captureFaceBtn').prop('disabled', true);
+    $('#retakeBtn').prop('disabled', true);
+    $('#saveFaceBtn').prop('disabled', true);
+    $('#captureStatus').html('<small class="text-muted">Camera not started</small>');
+});
+</script>
+{% endblock %}

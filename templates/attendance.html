@@ -1,0 +1,375 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance - AI Attendance System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-clock me-2"></i>Check-In / Check-Out
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-sign-in-alt me-2"></i>Check-In
+                </h5>
+            </div>
+            <div class="card-body">
+                <form id="checkInForm">
+                    <div class="mb-3">
+                        <label for="checkInEmployeeId" class="form-label">Employee ID</label>
+                        <input type="text" class="form-control" id="checkInEmployeeId" required>
+                    </div>
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fas fa-sign-in-alt me-1"></i>Check In
+                        </button>
+                    </div>
+                </form>
+                
+                <hr>
+                
+                <div class="text-center">
+                    <h6>Or Use Face Recognition</h6>
+                    <button id="startFaceRecognitionCheckIn" class="btn btn-outline-success">
+                        <i class="fas fa-camera me-1"></i>Start Face Recognition
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-sign-out-alt me-2"></i>Check-Out
+                </h5>
+            </div>
+            <div class="card-body">
+                <form id="checkOutForm">
+                    <div class="mb-3">
+                        <label for="checkOutEmployeeId" class="form-label">Employee ID</label>
+                        <input type="text" class="form-control" id="checkOutEmployeeId" required>
+                    </div>
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-danger w-100">
+                            <i class="fas fa-sign-out-alt me-1"></i>Check Out
+                        </button>
+                    </div>
+                </form>
+                
+                <hr>
+                
+                <div class="text-center">
+                    <h6>Or Use Face Recognition</h6>
+                    <button id="startFaceRecognitionCheckOut" class="btn btn-outline-danger">
+                        <i class="fas fa-camera me-1"></i>Start Face Recognition
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Face Recognition Modal -->
+<div class="modal fade" id="faceRecognitionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="faceModalTitle">Face Recognition</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <video id="recognitionVideo" width="100%" height="400" autoplay class="border rounded"></video>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Recognition Status</h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="recognitionStatus" class="text-center">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2">Initializing camera...</p>
+                                </div>
+                                
+                                <div id="recognizedEmployee" class="mt-3" style="display: none;">
+                                    <div class="alert alert-success">
+                                        <h6>Employee Recognized!</h6>
+                                        <p class="mb-1"><strong>ID:</strong> <span id="recognizedId"></span></p>
+                                        <p class="mb-1"><strong>Name:</strong> <span id="recognizedName"></span></p>
+                                        <p class="mb-0"><strong>Confidence:</strong> <span id="recognizedConfidence"></span></p>
+                                    </div>
+                                    <button id="confirmAttendance" class="btn btn-success w-100">
+                                        <i class="fas fa-check me-1"></i>Confirm
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <input type="hidden" id="attendanceType">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Today's Attendance -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-list me-2"></i>Today's Attendance
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Name</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Hours Worked</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="todayAttendance">
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let videoStream = null;
+let recognitionInterval;
+let faceModal;
+let currentAttendanceType = '';
+
+$(document).ready(function() {
+    faceModal = new bootstrap.Modal(document.getElementById('faceRecognitionModal'));
+    
+    // Form submissions
+    $('#checkInForm').on('submit', handleCheckIn);
+    $('#checkOutForm').on('submit', handleCheckOut);
+    
+    // Face recognition buttons
+    $('#startFaceRecognitionCheckIn').click(() => startFaceRecognition('check_in'));
+    $('#startFaceRecognitionCheckOut').click(() => startFaceRecognition('check_out'));
+    $('#confirmAttendance').click(confirmAttendance);
+    
+    // Load today's attendance
+    loadTodayAttendance();
+    setInterval(loadTodayAttendance, 30000); // Refresh every 30 seconds
+});
+
+async function handleCheckIn(e) {
+    e.preventDefault();
+    const employeeId = $('#checkInEmployeeId').val();
+    
+    try {
+        const response = await fetch('/check_in', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ employee_id: employeeId })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            alert(result.message);
+            $('#checkInEmployeeId').val('');
+            loadTodayAttendance();
+        } else {
+            alert('Error: ' + result.message);
+        }
+    } catch (error) {
+        alert('Error checking in: ' + error.message);
+    }
+}
+
+async function handleCheckOut(e) {
+    e.preventDefault();
+    const employeeId = $('#checkOutEmployeeId').val();
+    
+    try {
+        const response = await fetch('/check_out', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ employee_id: employeeId })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            alert(result.message);
+            $('#checkOutEmployeeId').val('');
+            loadTodayAttendance();
+        } else {
+            alert('Error: ' + result.message);
+        }
+    } catch (error) {
+        alert('Error checking out: ' + error.message);
+    }
+}
+
+async function startFaceRecognition(type) {
+    currentAttendanceType = type;
+    $('#attendanceType').val(type);
+    
+    const title = type === 'check_in' ? 'Check-In - Face Recognition' : 'Check-Out - Face Recognition';
+    $('#faceModalTitle').text(title);
+    
+    faceModal.show();
+    
+    try {
+        videoStream = await navigator.mediaDevices.getUserMedia({ 
+            video: { width: 640, height: 480 } 
+        });
+        document.getElementById('recognitionVideo').srcObject = videoStream;
+        
+        $('#recognitionStatus').html('<p class="text-info">Looking for faces...</p>');
+        
+        // Start face recognition
+        recognitionInterval = setInterval(performFaceRecognition, 2000);
+        
+    } catch (error) {
+        $('#recognitionStatus').html('<p class="text-danger">Error accessing camera: ' + error.message + '</p>');
+    }
+}
+
+async function performFaceRecognition() {
+    const video = document.getElementById('recognitionVideo');
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const context = canvas.getContext('2d');
+    context.drawImage(video, 0, 0);
+    
+    const imageData = canvas.toDataURL('image/jpeg');
+    
+    try {
+        const response = await fetch('/face_recognition', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ image: imageData })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            $('#recognizedId').text(result.employee_id);
+            $('#recognizedName').text(result.name);
+            $('#recognizedConfidence').text((result.confidence * 100).toFixed(1) + '%');
+            $('#recognizedEmployee').show();
+            
+            clearInterval(recognitionInterval);
+        } else {
+            $('#recognizedEmployee').hide();
+        }
+    } catch (error) {
+        console.error('Face recognition error:', error);
+    }
+}
+
+async function confirmAttendance() {
+    const employeeId = $('#recognizedId').text();
+    
+    try {
+        const endpoint = currentAttendanceType === 'check_in' ? '/check_in' : '/check_out';
+        const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ employee_id: employeeId })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            alert(result.message);
+            faceModal.hide();
+            loadTodayAttendance();
+        } else {
+            alert('Error: ' + result.message);
+        }
+    } catch (error) {
+        alert('Error marking attendance: ' + error.message);
+    }
+}
+
+async function loadTodayAttendance() {
+    try {
+        const response = await fetch('/api/today_attendance');
+        const records = await response.json();
+        
+        let html = '';
+        if (records.length === 0) {
+            html = '<tr><td colspan="6" class="text-center text-muted">No attendance records for today</td></tr>';
+        } else {
+            records.forEach(record => {
+                const checkIn = record.check_in ? new Date(record.check_in).toLocaleTimeString() : '-';
+                const checkOut = record.check_out ? new Date(record.check_out).toLocaleTimeString() : '-';
+                const hours = record.hours_worked ? record.hours_worked.toFixed(2) : '-';
+                
+                const statusClass = record.status === 'Present' ? 'success' : 
+                                   record.status === 'Late' ? 'warning' : 'danger';
+                
+                html += `
+                    <tr>
+                        <td>${record.employee_id}</td>
+                        <td>${record.name}</td>
+                        <td>${checkIn}</td>
+                        <td>${checkOut}</td>
+                        <td>${hours}</td>
+                        <td><span class="badge bg-${statusClass}">${record.status}</span></td>
+                    </tr>
+                `;
+            });
+        }
+        
+        $('#todayAttendance').html(html);
+    } catch (error) {
+        $('#todayAttendance').html('<tr><td colspan="6" class="text-center text-danger">Error loading attendance data</td></tr>');
+    }
+}
+
+// Clean up when modal is closed
+$('#faceRecognitionModal').on('hidden.bs.modal', function () {
+    if (recognitionInterval) {
+        clearInterval(recognitionInterval);
+    }
+    if (videoStream) {
+        videoStream.getTracks().forEach(track => track.stop());
+        videoStream = null;
+    }
+    $('#recognizedEmployee').hide();
+});
+</script>
+{% endblock %}

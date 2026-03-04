@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Test - AI Attendance System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-camera me-2"></i>Camera Test Tool
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Camera Feed</h5>
+                                <video id="testVideo" width="100%" height="300" autoplay class="border rounded" style="background: #000;"></video>
+                                <div class="mt-3">
+                                    <button id="startTestBtn" class="btn btn-primary">
+                                        <i class="fas fa-video me-1"></i>Start Camera Test
+                                    </button>
+                                    <button id="stopTestBtn" class="btn btn-danger ms-2" disabled>
+                                        <i class="fas fa-stop me-1"></i>Stop Camera
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Test Results</h5>
+                                <div id="testResults" class="p-3 bg-light rounded">
+                                    <h6>Browser Information:</h6>
+                                    <p><strong>User Agent:</strong> <span id="userAgent"></span></p>
+                                    <p><strong>HTTPS:</strong> <span id="httpsStatus"></span></p>
+                                    <p><strong>Camera Support:</strong> <span id="cameraSupport"></span></p>
+                                    
+                                    <hr>
+                                    
+                                    <h6>Camera Status:</h6>
+                                    <div id="cameraStatus" class="alert alert-info">
+                                        <i class="fas fa-info-circle me-1"></i>Click "Start Camera Test" to begin
+                                    </div>
+                                    
+                                    <div id="videoInfo" style="display: none;">
+                                        <p><strong>Resolution:</strong> <span id="resolution"></span></p>
+                                        <p><strong>Stream Active:</strong> <span id="streamActive"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Troubleshooting Guide</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h6><i class="fas fa-shield-alt me-2"></i>Permission Issues</h6>
+                                                <ul>
+                                                    <li>Look for camera icon 📷 in browser address bar</li>
+                                                    <li>Click "Allow" when prompted for camera access</li>
+                                                    <li>Check browser settings → Privacy → Camera</li>
+                                                    <li>Try incognito/private mode</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h6><i class="fas fa-tools me-2"></i>Technical Issues</h6>
+                                                <ul>
+                                                    <li>Use Chrome, Firefox, Edge, or Safari</li>
+                                                    <li>Update browser to latest version</li>
+                                                    <li>Check if other apps are using camera</li>
+                                                    <li>Restart browser/computer</li>
+                                                    <li>Try different USB port for webcam</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <a href="{{ url_for('add_employee') }}" class="btn btn-success">
+                                <i class="fas fa-arrow-left me-1"></i>Back to Employee Registration
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let testStream = null;
+
+        // Display browser information
+        document.getElementById('userAgent').textContent = navigator.userAgent;
+        document.getElementById('httpsStatus').textContent = location.protocol === 'https:' ? 'Yes ✅' : 'No ⚠️';
+        document.getElementById('cameraSupport').textContent = 
+            (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ? 'Yes ✅' : 'No ❌';
+
+        document.getElementById('startTestBtn').addEventListener('click', startCameraTest);
+        document.getElementById('stopTestBtn').addEventListener('click', stopCameraTest);
+
+        async function startCameraTest() {
+            const statusDiv = document.getElementById('cameraStatus');
+            const startBtn = document.getElementById('startTestBtn');
+            const stopBtn = document.getElementById('stopTestBtn');
+            const video = document.getElementById('testVideo');
+
+            try {
+                console.log('Starting camera test...');
+                
+                statusDiv.className = 'alert alert-warning';
+                statusDiv.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Requesting camera access...';
+                
+                const constraints = {
+                    video: {
+                        width: { ideal: 640, max: 1280 },
+                        height: { ideal: 480, max: 720 },
+                        facingMode: 'user'
+                    },
+                    audio: false
+                };
+
+                testStream = await navigator.mediaDevices.getUserMedia(constraints);
+                
+                video.srcObject = testStream;
+                
+                video.onloadedmetadata = () => {
+                    const width = video.videoWidth;
+                    const height = video.videoHeight;
+                    
+                    document.getElementById('resolution').textContent = `${width}x${height}`;
+                    document.getElementById('streamActive').textContent = 'Yes ✅';
+                    document.getElementById('videoInfo').style.display = 'block';
+                    
+                    statusDiv.className = 'alert alert-success';
+                    statusDiv.innerHTML = '<i class="fas fa-check-circle me-1"></i>Camera working perfectly!';
+                    
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                };
+
+            } catch (error) {
+                console.error('Camera test failed:', error);
+                
+                let errorMessage = error.message;
+                let solutions = '';
+
+                if (error.name === 'NotAllowedError') {
+                    errorMessage = 'Camera permission denied';
+                    solutions = 'Click the camera icon in address bar and select "Allow"';
+                } else if (error.name === 'NotFoundError') {
+                    errorMessage = 'No camera found';
+                    solutions = 'Connect a webcam and ensure it\'s not used by other apps';
+                } else if (error.name === 'NotReadableError') {
+                    errorMessage = 'Camera already in use';
+                    solutions = 'Close other applications using the camera';
+                } else if (error.name === 'OverconstrainedError') {
+                    errorMessage = 'Camera constraints not supported';
+                    solutions = 'Try a different camera or update drivers';
+                }
+
+                statusDiv.className = 'alert alert-danger';
+                statusDiv.innerHTML = `
+                    <i class="fas fa-exclamation-triangle me-1"></i>
+                    <strong>Error:</strong> ${errorMessage}<br>
+                    <strong>Solution:</strong> ${solutions}
+                `;
+            }
+        }
+
+        function stopCameraTest() {
+            if (testStream) {
+                testStream.getTracks().forEach(track => track.stop());
+                testStream = null;
+                
+                const video = document.getElementById('testVideo');
+                video.srcObject = null;
+                
+                document.getElementById('cameraStatus').className = 'alert alert-info';
+                document.getElementById('cameraStatus').innerHTML = '<i class="fas fa-info-circle me-1"></i>Camera stopped';
+                document.getElementById('videoInfo').style.display = 'none';
+                
+                document.getElementById('startTestBtn').disabled = false;
+                document.getElementById('stopTestBtn').disabled = true;
+            }
+        }
+    </script>
+</body>
+</html>
